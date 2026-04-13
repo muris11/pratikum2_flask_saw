@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPK Praktikum 2</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --line: #e5e7eb;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #ea6f2f;
+      --soft: #fff5ef;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .container {
+      max-width: 1100px;
+      margin: 32px auto;
+      padding: 0 20px 40px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #ffffff, #fff4ec);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 26px 28px;
+      box-shadow: 0 10px 30px rgba(17,24,39,.06);
+      margin-bottom: 20px;
+    }
+    .eyebrow {
+      display: inline-block;
+      background: var(--soft);
+      color: var(--accent);
+      border: 1px solid #ffd8c0;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .02em;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 8px; font-size: 34px; }
+    .subtitle { color: var(--muted); margin: 0; font-size: 15px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(17,24,39,.05);
+    }
+    .card h2, .card h3 { margin-top: 0; }
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .mini-table th, .mini-table td, .data-table th, .data-table td {
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      text-align: left;
+    }
+    .mini-table th, .data-table th {
+      background: #fafafa;
+      font-weight: 700;
+    }
+    .data-wrap { overflow-x: auto; }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      background: #fff;
+    }
+    .data-table tbody tr:nth-child(even) { background: #fcfcfc; }
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 24px;
+    }
+    .note {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .alert {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+      h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <div class="eyebrow">Metode SAW - Tahap Dasar</div>
+      <h1>SPK Praktikum 2</h1>
+      <p class="subtitle">Matriks keputusan dan normalisasi data sesuai modul praktikum Sistem Pendukung Keputusan.</p>
+    </section>
+
+    {% if error %}
+      <div class="alert">{{ error }}</div>
+    {% endif %}
+
+    <section class="grid">
+      <div class="card">
+        <h2>Data Kriteria</h2>
+        <table class="mini-table">
+          <thead>
+            <tr>
+              <th>Kode</th>
+              <th>Nama</th>
+              <th>Tipe</th>
+              <th>Bobot Awal</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in kriteria_info %}
+            <tr>
+              <td>{{ row.kode }}</td>
+              <td>{{ row.nama }}</td>
+              <td>{{ row.tipe }}</td>
+              <td>{{ row.bobot_awal }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>Data Alternatif</h2>
+        <table class="mini-table">
+          <thead>
+            <tr>
+              <th>Nama</th>
+              <th>C1</th>
+              <th>C2</th>
+              <th>C3</th>
+              <th>C4</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in alternatif_info %}
+            <tr>
+              <td>{{ row.nama }}</td>
+              <td>{{ row.C1 }}</td>
+              <td>{{ row.C2 }}</td>
+              <td>{{ row.C3 }}</td>
+              <td>{{ row.C4 }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" style="margin-bottom: 18px;">
+      <h3 class="section-title">Matriks Keputusan (X)</h3>
+      <div class="data-wrap">{{ matrix|safe }}</div>
+      <p class="note">Baris merepresentasikan alternatif dan kolom merepresentasikan kriteria C1 sampai C4.</p>
+    </section>
+
+    <section class="card">
+      <h3 class="section-title">Matriks Ternormalisasi (R)</h3>
+      <div class="data-wrap">{{ norm_matrix|safe }}</div>
+      <p class="note">Normalisasi mengikuti aturan SAW: benefit menggunakan nilai maksimum, cost menggunakan nilai minimum.</p>
+    </section>
+  </div>
+</body>
+</html>

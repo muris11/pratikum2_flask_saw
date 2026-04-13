@@ -1,0 +1,5 @@
+kode,nama,tipe,bobot_awal
+C1,IPK,benefit,5
+C2,Penghasilan Orang Tua,cost,4
+C3,Prestasi,benefit,4
+C4,Kehadiran,benefit,3
